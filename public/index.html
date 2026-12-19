@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager - Demo Backend API</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Task Manager</h1>
+        <p class="subtitle">Giao diện demo kết nối trực tiếp với Node.js + Express + SQL REST API</p>
+      </div>
+      <div id="user-bar" class="user-bar hidden">
+        <span id="user-greeting"></span>
+        <button id="logout-btn" class="btn btn-secondary">Đăng xuất</button>
+      </div>
+    </header>
+
+    <div id="alert-box" class="alert hidden"></div>
+
+    <!-- Khu vực Đăng nhập / Đăng ký -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Đăng nhập</button>
+        <button id="tab-register" class="tab" type="button">Đăng ký</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>
+          Email
+          <input type="email" id="login-email" placeholder="sinhvien@example.com" required />
+        </label>
+        <label>
+          Mật khẩu
+          <input type="password" id="login-password" placeholder="Tối thiểu 6 ký tự" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label>
+          Họ và tên
+          <input type="text" id="reg-name" placeholder="Nguyễn Văn A" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="reg-email" placeholder="sinhvien@example.com" required />
+        </label>
+        <label>
+          Mật khẩu
+          <input type="password" id="reg-password" placeholder="Tối thiểu 6 ký tự" minlength="6" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+      </form>
+    </section>
+
+    <!-- Khu vực Quản lý công việc (hiển thị sau khi đăng nhập) -->
+    <main id="app-section" class="hidden">
+      <!-- Thống kê từ GET /api/tasks/stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Tổng công việc</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Chờ làm</span>
+          <strong id="stat-pending" class="stat-value text-warning">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Đang làm</span>
+          <strong id="stat-progress" class="stat-value text-info">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Hoàn thành</span>
+          <strong id="stat-done" class="stat-value text-success">0</strong>
+        </div>
+      </section>
+
+      <!-- Form thêm công việc mới (POST /api/tasks) -->
+      <section class="card">
+        <h2>Thêm công việc mới</h2>
+        <form id="task-form" class="task-form">
+          <div class="form-row">
+            <input type="text" id="task-title" placeholder="Tiêu đề công việc (VD: Ôn tập SQL JOIN)..." required />
+            <select id="task-priority">
+              <option value="low">Ưu tiên: Thấp</option>
+              <option value="medium" selected>Ưu tiên: Trung bình</option>
+              <option value="high">Ưu tiên: Cao</option>
+            </select>
+            <input type="date" id="task-due-date" />
+          </div>
+          <div class="form-row">
+            <input type="text" id="task-desc" placeholder="Mô tả chi tiết (không bắt buộc)..." />
+            <button type="submit" class="btn btn-primary">+ Thêm việc</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Bộ lọc & Danh sách công việc (GET /api/tasks) -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Danh sách công việc</h2>
+          <div class="filters">
+            <input type="text" id="filter-q" placeholder="Tìm kiếm..." />
+            <select id="filter-status">
+              <option value="">Tất cả trạng thái</option>
+              <option value="pending">Chờ làm</option>
+              <option value="in_progress">Đang làm</option>
+              <option value="done">Hoàn thành</option>
+            </select>
+            <select id="filter-priority">
+              <option value="">Tất cả ưu tiên</option>
+              <option value="high">Cao</option>
+              <option value="medium">Trung bình</option>
+              <option value="low">Thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty-state" class="empty-state hidden">Chưa có công việc nào. Hãy thêm công việc đầu tiên!</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
